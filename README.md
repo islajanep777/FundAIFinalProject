@@ -1,341 +1,172 @@
-# AI Tutor — Hint-Based Intelligent Tutoring System
+# AI Tutor — Hints, Not Answers
+
+FUNDAI final project | Hybrid NLP retrieval and rule-based expert system
+
+**Group:** [Group number]  
+**Members:** Isla Jane L. Pueblas, Kian Kyle T. Turno, John Errol S. Cardenas  
+**Repository:** https://github.com/islajanep777/FundAIFinalProject
+
+## 1. Overview
+
+AI Tutor helps learners identify selected mathematics and Python programming mistakes. It returns one of three progressively more detailed, curated hints instead of a full worked solution. The deployed model uses TF-IDF retrieval and a conservative rule-based expert system. It does not use an LLM, paid API, neural network, GPU, or external student records.
+
+The master implementation is **`AI_Tutor.ipynb`**. It contains the code and initial dataset, writes the auxiliary files into its own working directory, builds the datasets, fits and tunes the NLP models, evaluates the held-out test cases, runs unit tests, and constructs and launches the Gradio demo in Colab.
+
+## 2. Objectives
+
+- Apply NLP tokenization, normalization, TF-IDF and cosine similarity to educational text and symbolic expressions.
+- Compare a fitted TF-IDF-only baseline against a hybrid TF-IDF + rules system.
+- Tune hyperparameters using validation data, then measure performance on separate test examples.
+- Provide beginner-friendly hints while reducing irrelevant or misleading guidance.
+- Recognize the risks of academic dishonesty, over-reliance, answer leakage, bias and privacy.
+
+## 3. Project structure
+
+```text
+FundAIFinalProject/
+├── AI_Tutor.ipynb          # Master implementation: run this in Colab
+├── app.py                 # Gradio UI and local launch
+├── build_dataset.py        # Reproducible synthetic data generation
+├── evaluate.py             # Baseline, tuning, hybrid evaluation and output
+├── requirements.txt        # Tested direct dependencies
+├── README.md
+├── .gitignore
+├── dataset/
+│   ├── seed_hints.csv      # 24 curated starter examples
+│   ├── hints.csv           # 132 training examples (generated)
+│   └── evaluation.csv      # 160 validation + 199 test cases (generated)
+├── src/
+│   ├── __init__.py
+│   ├── retriever.py        # TF-IDF vectorizers, tokens and cosine scores
+│   ├── rules.py            # Generalized mistake checks and exact-match fallback
+│   └── tutor.py            # Model selection, input checks and hints
+├── tests/
+│   └── test_tutor.py       # Automated regression checks
+└── results/
+    ├── best_config.json   # Hyperparameters selected on validation data
+    ├── tuning.csv          # All 48 validation runs (24 per model)
+    ├── test_metrics.csv    # Held-out comparison
+    ├── test_predictions.csv
+    ├── model_comparison.png # Evaluation chart
+    └── domain_metrics.csv  # Breakdown by math/coding/other
+```
+
+Keep the notebook and auxiliary files synchronized. The notebook is self-contained and its source cells overwrite the generated workspace files when run. If you edit an auxiliary Python file in a working Colab notebook, also update its corresponding `%%writefile` cell in the master notebook before submission. Do not edit generated CSVs independently of the seed and builder. Commit only your own assigned files.
+
+## 4. Run in Google Colab (required master workflow)
+
+1. Open https://colab.research.google.com/ and upload `AI_Tutor.ipynb` using File → Upload notebook. Alternatively open the notebook from your GitHub repository via Colab's GitHub tab.
+2. Select a CPU runtime. No GPU or API key is required.
+3. Choose Runtime → Restart session and run all (or Restart and run all).
+4. Follow the cells in order. Dependencies are installed if missing or different from the tested versions. All source code and the seed data are embedded, so the notebook does not depend on Google Drive or cloning the repository.
+5. Review the printed dataset counts, validation tuning table, held-out metrics and unit-test results.
+6. The deployment cell launches the Gradio demo in Colab and displays a temporary share URL and a generated session password. Use username `student` and the displayed password; share only with the instructor or authorized testers. The URL is temporary and is not permanent hosting. The public endpoint depends on Colab and Gradio networking; do not enter real student information.
+7. After verifying the notebook, clear any outputs containing the temporary password before committing a copy to GitHub. Keep the metric CSVs as evidence.
+
+For local Jupyter, the notebook builds the demo without automatically exposing a server. Use `python app.py` for a local web interface. The notebook has been executed in a local Jupyter environment; actual Colab networking must be checked by the group before defense.
+
+## 5. Team development in Colab
 
-## Project Overview
+Use personal working notebooks, separate GitHub branches and the same shared repository. Only commit assigned files, and keep the final master notebook synchronized with reviewed auxiliary source files. Git credentials and push commands are not part of the master notebook.
+
+## 6. Dataset and ethics
+
+The initial 24 examples are adapted from the earlier AI-assisted starter dataset; all hints have been revised for simpler wording. `build_dataset.py` produces additional synthetic numerical variations for 18 error families, as well as correct and unsupported steps. The remaining 6 families have exact curated examples only. No external dataset, private student data or real learner submissions were used. The team must review the AI-assisted content, verify correctness and choose a dataset/code license before public reuse; no external dataset license is claimed. No participant consent was needed for these synthetic examples. Any future student study requires appropriate permission and informed consent, with optional participation and anonymized results.
+
+| Split | Count | Use |
+|---|---:|---|
+| Training | 132 | Fit TF-IDF vocabulary and IDF weights; retrieve curated hints |
+| Validation | 160 | Select model hyperparameters |
+| Test | 199 | Final held-out performance comparison |
+
+Each training example stores an ID, domain, topic, problem, wrong step, mistake label and three hints. Evaluation rows store split, kind, domain, problem, attempted step and expected label. `NO_MATCH` means no specific supported mistake should be diagnosed; it combines correct and unsupported steps. Test inputs are distinct raw pairs, but share synthetic templates with training/validation. This tests controlled generalization, not real-world student performance. Numeric ranges differ across the splits, and some held-out prompts use different wording. Data generation is deterministic. There is no test-data fitting.
+
+### Risk assessment
+
+| Risk | Mitigation and residual risk |
+|---|---|
+| Academic integrity / answer leakage | Provide progressive conceptual hints rather than full solutions. Some hints naturally disclose a key operation or next step. Human review is still required, particularly for simple syntax questions. |
+| Wrong or misleading hints | Use expert checks, a retrieval threshold and a fallback when no verified pattern matches. These checks are not a full mathematical proof system. |
+| Over-reliance | Ask students to revise a step before requesting more help; no automatic full solution or chat agent. |
+| Language/accessibility bias | Dataset is English-only, primarily basic math and Python; learners with different language skills, notation or curricula may be underserved. Test paraphrases and accessibility with authorized learners in future. |
+| Topic imbalance | Report separate math and coding results, and expand the underrepresented topics. Domain metrics are not demographic fairness measures. |
+| Privacy and consent | No intentional storage of student submissions or analytics by the app; avoid personal information. Colab/Gradio may process traffic and maintain their own logs. Use temporary password protection, not a public classroom data collection service. |
+
+## 7. Methodology and architecture
+
+```text
+Student problem + attempted step
+        ↓
+Normalize symbols → tokenize words/operators → replace numbers for retrieval
+        ↓
+TF-IDF (fit on training examples) + cosine similarity
+        ↓
+Weighted problem and step scores, ranked candidates
+        ↓
+Baseline: top candidate above threshold
+Hybrid: threshold + rule-verified candidate
+        ↓
+Curated hint (levels 1–3) OR safe fallback
+        ↓
+Gradio output
+```
 
-AI Tutor is an intelligent educational application
-designed to assist students in solving mathematical
-and programming problems by providing hints instead
-of direct answers.
+Stop words are not removed because words such as `of`, `from`, and `by` can identify a math operation. Stemming is not used to avoid distorting programming keywords and symbolic tokens. The vectorizers are fitted separately for problems and steps. Combined score = `w * problem_similarity + (1 - w) * step_similarity`. The threshold is a text similarity cutoff, not a probability of correctness. The hybrid scans the ranked candidates until it finds one that passes the threshold and a supported expert rule. It never executes student code or evaluates arbitrary expressions. Only verified hybrid hints are exposed in the deployed application.
 
-The system analyzes a student's problem and attempted
-solution using Natural Language Processing (NLP),
-TF-IDF retrieval, cosine similarity, and a rule-based
-expert system.
-
-Its primary goal is to promote independent learning,
-critical thinking, and academic integrity.
-
-## Objectives
-
-- Develop an AI-powered hint-based tutoring system.
-- Apply TF-IDF for problem similarity retrieval.
-- Implement rules to verify common student mistakes.
-- Provide progressive hints instead of final answers.
-- Reduce incorrect or unrelated AI-generated guidance.
-- Encourage students to solve problems independently.
-
-## Features
-
-- Mathematical problem assistance
-- Python programming assistance
-- Student mistake identification for supported cases
-- TF-IDF similarity retrieval
-- Rule-based mistake verification
-- Three progressive hint levels
-- Custom educational dataset
-- Interactive Gradio interface
-- Input validation
-- Safe fallback for unsupported problems
-- Automated testing
-- No external AI API required
-
-## Technologies Used
-
-| Technology | Purpose |
-|------------|---------|
-| Python | Main programming language |
-| Gradio | User interface |
-| Pandas | Dataset management |
-| Scikit-learn | TF-IDF and cosine similarity |
-| Regular Expressions | Pattern recognition |
-| CSV | Educational knowledge base |
-| Unittest | Automated testing |
-
-## AI Techniques
-
-### 1. Natural Language Processing
-
-The system preprocesses student input by normalizing
-mathematical symbols, converting text to lowercase,
-grouping numeric values, and extracting tokens.
-
-### 2. TF-IDF Retrieval
-
-Term Frequency-Inverse Document Frequency converts
-problems and incorrect steps into numerical vectors.
-
-These vectors represent the importance of terms
-within the dataset.
-
-### 3. Cosine Similarity
-
-Cosine similarity compares the student's input with
-existing problems in the knowledge base.
-
-The combined retrieval score is calculated as:
-
-    Score = 0.65 * Problem Similarity
-          + 0.35 * Step Similarity
-
-The top five matching examples are retrieved.
-
-### 4. Rule-Based Expert System
-
-The expert system verifies whether a retrieved
-example matches the student's mistake.
-
-The system uses exact matching and supported
-mathematical patterns to validate candidate hints.
-
-A hint is returned only when the similarity
-threshold and expert rule requirements are met.
-
-## System Architecture
-
-    Student Input
-         |
-         v
-    NLP Preprocessing
-         |
-         v
-    TF-IDF Vectorization
-         |
-         v
-    Cosine Similarity
-         |
-         v
-    Retrieve Similar Examples
-         |
-         v
-    Rule-Based Expert System
-         |
-         v
-    Hint Selection / Safe Fallback
-         |
-         v
-    Gradio Output
-
-## Project Structure
-
-    AI-Tutor/
-    |
-    |-- app.py
-    |-- requirements.txt
-    |-- README.md
-    |-- .gitignore
-    |
-    |-- data/
-    |   |-- hints.csv
-    |
-    |-- src/
-    |   |-- __init__.py
-    |   |-- retriever.py
-    |   |-- rules.py
-    |   |-- tutor.py
-    |
-    |-- tests/
-        |-- test_tutor.py
+## 8. Supported topics and usage
 
-## File Descriptions
+18 families support selected numerical variations: addition/subtraction/multiplication/division inverse operations; distribution; combining like terms; fraction addition and multiplication; exponent product and power; order of operations; power-rule and constant derivatives; percentages; Python modulo, equality comparison, range stop and integer input conversion. Six other families (fraction division, derivative coefficient and sine, list indexing, variable updates, list methods) rely on exact training examples. Rules are limited to defined formats, mainly positive integer values and simple expressions with x. The application is not a universal solver.
 
-| File | Description |
-|------|-------------|
-| app.py | Gradio interface |
-| hints.csv | Custom educational dataset |
-| retriever.py | NLP and TF-IDF implementation |
-| rules.py | Rule-based expert system |
-| tutor.py | Main AI processing logic |
-| test_tutor.py | Automated system tests |
-| requirements.txt | Python dependencies |
-| .gitignore | Files excluded from Git |
-| README.md | Project documentation |
+| Problem | Attempted step |
+|---|---|
+| Solve 7x + 3 = 31 | 7x = 31 + 3 |
+| Differentiate x^8 | 8x^8 |
+| Add 2/3 + 3/4 | 5/7 |
+| Check if x equals 12 in Python | if x = 12: |
 
-## Dataset
+Level 1 asks a guiding question; Level 2 explains a concept; Level 3 suggests a next action. `NO_MATCH` is not an assertion that the student's work is correct.
 
-The initial dataset contains 24 educational examples:
+## 9. Evaluation and hyperparameter tuning
 
-- 17 mathematical problems
-- 7 Python programming problems
-- 72 progressive hints
+`evaluate.py` tests 24 hyperparameter combinations per model (48 total): unigram vs unigram+bigram, problem weights 0.50/0.65/0.85, thresholds 0.25/0.45/0.65/0.85. It chooses each model's best configuration by validation macro F1, then lower false-hint rate, higher accuracy and deterministic tie-breakers. No parameters are selected using test labels. The final models are compared on identical 199 held-out inputs.
 
-Each dataset entry contains:
+| Model | N-gram maximum | Problem weight | Threshold |
+|---|---:|---:|---:|
+| TF-IDF baseline | 2 | 0.50 | 0.85 |
+| Hybrid | 1 | 0.50 | 0.85 |
 
-- Unique ID
-- Domain
-- Topic
-- Original problem
-- Incorrect student step
-- Error type
-- Level 1 hint
-- Level 2 hint
-- Level 3 hint
+Measured in the reference local run (Python environment with pinned direct dependencies):
 
-## Installation
+| Metric | Baseline | Hybrid |
+|---|---:|---:|
+| Accuracy | 74.87% | 92.46% |
+| Macro precision | 67.75% | 83.57% |
+| Macro recall | 87.54% | 84.21% |
+| Macro F1 | 74.04% | 83.87% |
+| Correct hint rate | 88.89% | 83.33% |
+| Hint precision | 66.67% | 100.00% |
+| Hint coverage (any hint) | 60.30% | 37.69% |
+| False hint rate | 36.70% | 0.00% |
 
-Python 3.11 or 3.12 is recommended.
+Accuracy and macro metrics include the `NO_MATCH` class. Hint precision = correct specific hints / all issued hints. Correct hint rate = correct specific hints / expected specific hints. False hint rate = specific hints issued for no-match inputs / all no-match inputs. Coverage = all issued hints / all inputs. Macro metrics weight each label equally; zero divisions count as zero. The hybrid returned 75 of 90 expected hints correctly, withheld 15, and correctly rejected all 109 no-match cases. It trades recall for fewer misleading hints. Its high threshold missed some paraphrased derivative and equation questions. The 0% test false-hint rate does not imply guaranteed safety in production. These metrics evaluate mistake labels, not human learning gains or actual answer leakage. Manual review and real student evaluation remain future work.
 
-Open the project folder in Visual Studio Code.
+## 10. Testing and limitations
 
-Create a virtual environment:
+Run `python -m unittest discover -s tests -v`. Tests check stored hints, new examples, correct or unknown steps, answer requests, input validation, non-overlapping data splits, bad values, both model paths and demo examples. The notebook also displays the actual dataset and metrics; these are reproducible on the pinned direct dependencies, although indirect dependencies or environment changes can affect results.
 
-    python -m venv .venv
+Limitations: limited templates, English-only wording, strict syntax, no universal verification, possible false matches outside tested data, no conversational memory, no proof of hint usefulness, no verified deployment permanence. Future improvements: independent instructor-written test cases, multilingual/accessibility checks, symbolic math parsing with safe grammar, more error rules, and a consented student usability study.
 
-Install the required libraries on Windows:
+## 11. Team workflow and contribution plan (proposed, confirm with your team)
 
-    .venv\Scripts\python.exe -m pip install -r requirements.txt
+- Isla Jane L. Pueblas: dependencies, tutor integration, tuning, evaluation and regression tests.
+- Kian Kyle T. Turno: seed dataset, data generation, preprocessing, retrieval and expert rules.
+- John Errol S. Cardenas: Colab master notebook, Gradio UI, evaluation chart, ethics analysis, documentation and deployment validation.
 
-## Running the Application
+Each member must genuinely contribute and make at least eight meaningful commits, as specified by the FUNDAI student guide. Do not manufacture empty commits or claim generated work as independently authored. All members should understand the entire pipeline. Use GitHub with collaborator access, pull before editing, stage explicit paths, check `git status`, commit only the intended changes, then push. Do not delete other members' work or force-push shared history. The code and initial dataset were AI-assisted; verify them and disclose assistance according to your course rules.
 
-Run the following command:
+## 12. References
 
-    .venv\Scripts\python.exe app.py
-
-Open the local URL displayed in the terminal:
-
-    http://127.0.0.1:7860
-
-## How to Use
-
-1. Enter a mathematical or programming problem.
-2. Enter your attempted solution or incorrect step.
-3. Select your preferred hint level.
-4. Click Get a hint.
-5. Review the hint provided by the AI Tutor.
-6. Attempt to correct your solution independently.
-
-## Hint Levels
-
-### Level 1 — Gentle Guidance
-
-Provides a guiding question that encourages
-the student to reflect on their mistake.
-
-### Level 2 — Concept Reminder
-
-Reminds the student of the relevant mathematical
-or programming concept.
-
-### Level 3 — Specific Guidance
-
-Provides more detailed instructions without
-explicitly supplying the complete final answer.
-
-## Example
-
-Problem:
-
-    Solve 2x + 5 = 15
-
-Incorrect step:
-
-    2x = 15 + 5
-
-AI Tutor Hint:
-
-    Look at the operation involving the constant.
-    Which inverse operation would undo it?
-
-## Ethical Considerations
-
-### Academic Integrity
-
-The application provides guidance instead of
-complete answers to discourage academic dishonesty.
-
-### AI Hallucination
-
-The system uses curated hints and expert rules
-instead of unrestricted generative AI.
-
-Unsupported mistakes receive a fallback response.
-
-### Over-Reliance on AI
-
-Students are encouraged to revise their own
-solutions before requesting additional hints.
-
-### Data Privacy
-
-The application runs locally and does not require
-personal information or external AI services.
-
-## Testing
-
-Run the automated tests:
-
-    .venv\Scripts\python.exe -m unittest discover -s tests -v
-
-The tests cover:
-
-- Dataset hint retrieval
-- Previously unseen linear equation variations
-- Correct intermediate steps
-- Unsupported problems
-- Empty input
-- Invalid hint levels
-- Direct answer requests
-- Similar but unverified mistakes
-
-## Evaluation Metrics
-
-Future evaluation may measure:
-
-- Retrieval accuracy
-- Mistake detection precision
-- Hint relevance
-- Hint usefulness
-- Answer leakage rate
-- Supported problem coverage
-
-An independent test dataset should be used to
-compare TF-IDF-only retrieval against the proposed
-hybrid AI approach.
-
-## Limitations
-
-- Limited initial dataset.
-- Most topics require a matching curated example.
-- Only selected linear equation patterns generalize.
-- Cannot verify all mathematical expressions.
-- Cannot understand all programming languages.
-- Similarity scores are not confidence probabilities.
-- Hints require human review for accuracy and leakage.
-- Correct steps are not universally recognized.
-
-## Future Improvements
-
-- Expand the educational dataset.
-- Support additional mathematical topics.
-- Add more programming languages.
-- Implement additional expert rules.
-- Introduce symbolic mathematical verification.
-- Add student progress tracking.
-- Improve adaptive hint selection.
-- Conduct student usability testing.
-
-## Project Type
-
-Artificial Intelligence — Educational Technology
-
-## Authors
-
-Developed by:
-
-- John Errol S. Cardenas
-- Isla Jane L. Pueblas
-- Kian Kyle T. Turno
-
-## Academic Information
-
-Course: Fundamentals of Artificial Intelligence (09282)
-
-Program: Bachelor of Science in Computer Science with Specialization in Artificial Intelligence
-
-Institution: University of Cebu - Main
-
-## Disclaimer
-
-This application is an educational prototype.
-It is intended to support learning and should
-not replace independent problem-solving or
-professional instruction.
+- Scikit-learn: TF-IDF vectorizer, cosine similarity and classification metrics: https://scikit-learn.org/stable/
+- Gradio Blocks and launch: https://www.gradio.app/docs/gradio/blocks
+- Google Colab FAQ: https://research.google.com/colaboratory/faq.html
+- Course-provided FUNDAI Final Period Student Guide, Part B.
