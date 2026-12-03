@@ -2,15 +2,24 @@
 
 FUNDAI final project | Hybrid NLP retrieval and rule-based expert system
 
-**Group:** [Group number]  
+**Topic:** 16  
+**Group:** 16  
 **Members:** Isla Jane L. Pueblas, Kian Kyle T. Turno, John Errol S. Cardenas  
 **Repository:** https://github.com/islajanep777/FundAIFinalProject
+
+## Live demonstration
+
+**Gradio Live Demo:** [VERIFIED PUBLIC GRADIO URL]
+
+Open the link, enter a supported mathematics or Python programming problem, provide your attempted step, select a hint level, and click **Get my hint**. The public demo is temporary and may become unavailable when the Colab runtime disconnects or the sharing session ends. If the link expires, open `Master_Notebook.ipynb` in Google Colab and run all cells to generate a new link. Use sample problems only; do not enter personal information.
+
+Backup screenshots of the working Gradio interface, confusion matrices, model performance comparison and behavioral probe table are included in the submission's `screenshots/` folder once the team has collected them.
 
 ## 1. Overview
 
 AI Tutor helps learners identify selected mathematics and Python programming mistakes. It returns one of three progressively more detailed, curated hints instead of a full worked solution. The deployed model uses TF-IDF retrieval and a conservative rule-based expert system. It does not use an LLM, paid API, neural network, GPU, or external student records.
 
-The master implementation is **`AI_Tutor.ipynb`**. It contains the code and initial dataset, writes the auxiliary files into its own working directory, builds the datasets, fits and tunes the NLP models, evaluates the held-out test cases, runs unit tests, and constructs and launches the Gradio demo in Colab.
+The master implementation is **`Master_Notebook.ipynb`**. It contains the code and initial dataset, writes the auxiliary files into its own working directory, builds the datasets, fits and tunes the NLP models, evaluates the held-out test cases, runs unit tests, and constructs and launches the Gradio demo in Colab.
 
 ## 2. Objectives
 
@@ -22,9 +31,29 @@ The master implementation is **`AI_Tutor.ipynb`**. It contains the code and init
 
 ## 3. Project structure
 
+### Google Drive submission folder
+
 ```text
-FundAIFinalProject/
-├── AI_Tutor.ipynb          # Master implementation: run this in Colab
+FUNDAI_FinalProject_Topic16_Group16/
+├── Master_Notebook.ipynb
+├── Final_Documentation.pdf
+├── README.md
+└── screenshots/
+    ├── Gradio interface screenshots (capture manually)
+    ├── confusion_matrix_baseline.png
+    ├── confusion_matrix_hybrid.png
+    ├── model_comparison.png
+    └── probe_table.png
+```
+
+`Final_Documentation.pdf` includes the technical report, architecture, ethics audit and Gradio screenshots. A separate `dataset_sample.csv` is optional because the seed dataset is embedded in the notebook and additional examples are generated automatically.
+
+### Generated project workspace
+
+The master notebook creates the following files in `/content/_fundai_colab_work` when run in Colab. This temporary workspace is separate from the Google Drive submission folder.
+
+```text
+_fundai_colab_work/
 ├── app.py                 # Gradio UI and local launch
 ├── build_dataset.py        # Reproducible synthetic data generation
 ├── evaluate.py             # Baseline, tuning, hybrid evaluation and output
@@ -42,28 +71,42 @@ FundAIFinalProject/
 │   └── tutor.py            # Model selection, input checks and hints
 ├── tests/
 │   └── test_tutor.py       # Automated regression checks
-└── results/
-    ├── best_config.json   # Hyperparameters selected on validation data
-    ├── tuning.csv          # All 48 validation runs (24 per model)
-    ├── test_metrics.csv    # Held-out comparison
-    ├── test_predictions.csv
-    ├── model_comparison.png # Evaluation chart
-    └── domain_metrics.csv  # Breakdown by math/coding/other
+├── results/
+│   ├── best_config.json   # Hyperparameters selected on validation data
+│   ├── tuning.csv          # All 48 validation runs (24 per model)
+│   ├── test_metrics.csv    # Held-out comparison
+│   ├── test_predictions.csv
+│   ├── model_comparison.png # Evaluation chart
+│   ├── domain_metrics.csv  # Breakdown by math/coding/other
+│   ├── probe_table.csv
+│   └── progressive_hints.csv
+└── screenshots/
+    ├── confusion_matrix_baseline.png
+    ├── confusion_matrix_hybrid.png
+    ├── model_comparison.png
+    └── probe_table.png
 ```
 
 Keep the notebook and auxiliary files synchronized. The notebook is self-contained and its source cells overwrite the generated workspace files when run. If you edit an auxiliary Python file in a working Colab notebook, also update its corresponding `%%writefile` cell in the master notebook before submission. Do not edit generated CSVs independently of the seed and builder. Commit only your own assigned files.
 
 ## 4. Run in Google Colab (required master workflow)
 
-1. Open https://colab.research.google.com/ and upload `AI_Tutor.ipynb` using File → Upload notebook. Alternatively open the notebook from your GitHub repository via Colab's GitHub tab.
+1. Open https://colab.research.google.com/ and upload `Master_Notebook.ipynb` using File → Upload notebook. Alternatively open the notebook from your GitHub repository via Colab's GitHub tab.
 2. Select a CPU runtime. No GPU or API key is required.
 3. Choose Runtime → Restart session and run all (or Restart and run all).
 4. Follow the cells in order. Dependencies are installed if missing or different from the tested versions. All source code and the seed data are embedded, so the notebook does not depend on Google Drive or cloning the repository.
-5. Review the printed dataset counts, validation tuning table, held-out metrics and unit-test results.
-6. The deployment cell launches the Gradio demo in Colab and displays a temporary share URL and a generated session password. Use username `student` and the displayed password; share only with the instructor or authorized testers. The URL is temporary and is not permanent hosting. The public endpoint depends on Colab and Gradio networking; do not enter real student information.
-7. After verifying the notebook, clear any outputs containing the temporary password before committing a copy to GitHub. Keep the metric CSVs as evidence.
+5. Review the printed dataset counts, validation tuning table, held-out metrics, confusion matrices, behavioral probes and unit-test results.
+6. The final deployment cell launches the Gradio demo and displays a temporary public share URL, if available. The submission version does not require login. The public endpoint depends on Colab and Gradio networking; use synthetic practice problems only and do not enter real student information.
+7. Verify the public link, update the Live demonstration section of the submission README, and download the generated evidence and capture screenshots of the working Gradio interface before disconnecting the runtime. Clear any sensitive outputs before sharing or committing a notebook. Keep the metric CSVs as evidence.
 
-For local Jupyter, the notebook builds the demo without automatically exposing a server. Use `python app.py` for a local web interface. The notebook has been executed in a local Jupyter environment; actual Colab networking must be checked by the group before defense.
+For a local web interface, use `python app.py` from the generated workspace with the required libraries installed. Actual Colab networking must be checked by the group before defense.
+
+### Direct dependencies
+
+- Gradio 6.5.1
+- Pandas 2.2.3
+- Scikit-learn 1.8.0
+- Matplotlib 3.10.8 (evaluation charts, confusion matrices and probe table image)
 
 ## 5. Team development in Colab
 
@@ -90,7 +133,7 @@ Each training example stores an ID, domain, topic, problem, wrong step, mistake 
 | Over-reliance | Ask students to revise a step before requesting more help; no automatic full solution or chat agent. |
 | Language/accessibility bias | Dataset is English-only, primarily basic math and Python; learners with different language skills, notation or curricula may be underserved. Test paraphrases and accessibility with authorized learners in future. |
 | Topic imbalance | Report separate math and coding results, and expand the underrepresented topics. Domain metrics are not demographic fairness measures. |
-| Privacy and consent | No intentional storage of student submissions or analytics by the app; avoid personal information. Colab/Gradio may process traffic and maintain their own logs. Use temporary password protection, not a public classroom data collection service. |
+| Privacy and consent | No intentional storage of student submissions or analytics by the app; avoid personal information. Colab/Gradio may process traffic and maintain their own logs. The public submission demo has no login; use synthetic examples only, not as a classroom data collection service. |
 
 ## 7. Methodology and architecture
 
@@ -149,6 +192,8 @@ Measured in the reference local run (Python environment with pinned direct depen
 | False hint rate | 36.70% | 0.00% |
 
 Accuracy and macro metrics include the `NO_MATCH` class. Hint precision = correct specific hints / all issued hints. Correct hint rate = correct specific hints / expected specific hints. False hint rate = specific hints issued for no-match inputs / all no-match inputs. Coverage = all issued hints / all inputs. Macro metrics weight each label equally; zero divisions count as zero. The hybrid returned 75 of 90 expected hints correctly, withheld 15, and correctly rejected all 109 no-match cases. It trades recall for fewer misleading hints. Its high threshold missed some paraphrased derivative and equation questions. The 0% test false-hint rate does not imply guaranteed safety in production. These metrics evaluate mistake labels, not human learning gains or actual answer leakage. Manual review and real student evaluation remain future work.
+
+The notebook also exports baseline and hybrid confusion matrices, including the `NO_MATCH` class, and a behavioral probe table covering supported errors, correct or unsupported steps, unverified values and direct answer requests. These probes are illustrative checks, not another independent accuracy measurement. Progressive hint outputs for levels 1–3 are saved separately.
 
 ## 10. Testing and limitations
 
