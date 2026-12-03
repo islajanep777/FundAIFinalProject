@@ -1,0 +1,360 @@
+id,split,domain,kind,problem,step,expected
+validation-13-inverse_add-mistake,validation,math,mistake,Solve for x: 15x + 16 = 102,15x = 102 + 16,inverse_add
+validation-13-inverse_add-correct,validation,math,correct,Solve for x: 15x + 16 = 102,15x = 102 - 16,NO_MATCH
+validation-13-inverse_add-other,validation,math,unsupported,Solve for x: 15x + 16 = 102,x = 999,NO_MATCH
+validation-13-inverse_subtract-mistake,validation,math,mistake,Solve for x: 15x - 16 = 102,15x = 102 - 16,inverse_subtract
+validation-13-inverse_subtract-correct,validation,math,correct,Solve for x: 15x - 16 = 102,15x = 102 + 16,NO_MATCH
+validation-13-inverse_multiply-mistake,validation,math,mistake,Solve for x: 15x = 240,x = 240 - 15,inverse_multiply
+validation-13-inverse_multiply-correct,validation,math,correct,Solve for x: 15x = 240,x = 240 / 15,NO_MATCH
+validation-13-inverse_divide-mistake,validation,math,mistake,Solve for x: x/15 = 16,x = 16/15,inverse_divide
+validation-13-inverse_divide-correct,validation,math,correct,Solve for x: x/15 = 16,x = 16*15,NO_MATCH
+validation-13-distribution-mistake,validation,math,mistake,Expand 15(x + 16),15x + 16,distribution
+validation-13-distribution-correct,validation,math,correct,Expand 15(x + 16),15x + 240,NO_MATCH
+validation-13-like_terms-mistake,validation,math,mistake,Simplify 15x + 16x,31x^2,like_terms
+validation-13-like_terms-correct,validation,math,correct,Simplify 15x + 16x,31x,NO_MATCH
+validation-13-fraction_add-mistake,validation,math,mistake,Add 1/15 + 1/16,2/31,fraction_add
+validation-13-fraction_add-correct,validation,math,correct,Add 1/15 + 1/16,31/240,NO_MATCH
+validation-13-fraction_multiply-mistake,validation,math,mistake,Multiply 2/15 * 3/16,5/31,fraction_multiply
+validation-13-fraction_multiply-correct,validation,math,correct,Multiply 2/15 * 3/16,1/40,NO_MATCH
+validation-13-exponent_product-mistake,validation,math,mistake,Simplify x^15 * x^16,x^240,exponent_product
+validation-13-exponent_product-correct,validation,math,correct,Simplify x^15 * x^16,x^31,NO_MATCH
+validation-13-exponent_power-mistake,validation,math,mistake,Simplify (x^15)^16,x^31,exponent_power
+validation-13-exponent_power-correct,validation,math,correct,Simplify (x^15)^16,x^240,NO_MATCH
+validation-13-order_operations-mistake,validation,math,mistake,Evaluate 15 + 16 * 102,31 * 102,order_operations
+validation-13-order_operations-correct,validation,math,correct,Evaluate 15 + 16 * 102,15 + 1632,NO_MATCH
+validation-13-derivative_power-mistake,validation,math,mistake,Differentiate x^15,15x^15,derivative_power
+validation-13-derivative_power-correct,validation,math,correct,Differentiate x^15,15x^14,NO_MATCH
+validation-13-derivative_power-other,validation,math,unsupported,Differentiate x^15,x^999,NO_MATCH
+validation-13-derivative_constant-mistake,validation,math,mistake,Differentiate 15,15,derivative_constant
+validation-13-derivative_constant-correct,validation,math,correct,Differentiate 15,0,NO_MATCH
+validation-13-percentage-mistake,validation,math,mistake,Find 15% of 102,15 * 102,percentage
+validation-13-percentage-correct,validation,math,correct,Find 15% of 102,15/100 * 102,NO_MATCH
+validation-13-modulo-mistake,validation,coding,mistake,Find the remainder of 102 divided by 15 in Python,102 / 15,modulo
+validation-13-modulo-correct,validation,coding,correct,Find the remainder of 102 divided by 15 in Python,102 % 15,NO_MATCH
+validation-13-modulo-other,validation,coding,unsupported,Find the remainder of 102 divided by 15 in Python,print(999),NO_MATCH
+validation-13-comparison-mistake,validation,coding,mistake,Check if x equals 15 in Python,if x = 15:,comparison
+validation-13-comparison-correct,validation,coding,correct,Check if x equals 15 in Python,if x == 15:,NO_MATCH
+validation-13-range_end-mistake,validation,coding,mistake,Loop from 1 through 15 in Python,"for i in range(1, 15):",range_end
+validation-13-range_end-correct,validation,coding,correct,Loop from 1 through 15 in Python,"for i in range(1, 16):",NO_MATCH
+validation-13-input_type-mistake,validation,coding,mistake,Add integer 15 to integer input in Python,input() + 15,input_type
+validation-13-input_type-correct,validation,coding,correct,Add integer 15 to integer input in Python,int(input()) + 15,NO_MATCH
+validation-14-inverse_add-mistake,validation,math,mistake,Solve for x: 16x + 17 = 107,16x = 107 + 17,inverse_add
+validation-14-inverse_add-correct,validation,math,correct,Solve for x: 16x + 17 = 107,16x = 107 - 17,NO_MATCH
+validation-14-inverse_add-other,validation,math,unsupported,Solve for x: 16x + 17 = 107,x = 999,NO_MATCH
+validation-14-inverse_subtract-mistake,validation,math,mistake,Solve for x: 16x - 17 = 107,16x = 107 - 17,inverse_subtract
+validation-14-inverse_subtract-correct,validation,math,correct,Solve for x: 16x - 17 = 107,16x = 107 + 17,NO_MATCH
+validation-14-inverse_multiply-mistake,validation,math,mistake,Solve for x: 16x = 272,x = 272 - 16,inverse_multiply
+validation-14-inverse_multiply-correct,validation,math,correct,Solve for x: 16x = 272,x = 272 / 16,NO_MATCH
+validation-14-inverse_divide-mistake,validation,math,mistake,Solve for x: x/16 = 17,x = 17/16,inverse_divide
+validation-14-inverse_divide-correct,validation,math,correct,Solve for x: x/16 = 17,x = 17*16,NO_MATCH
+validation-14-distribution-mistake,validation,math,mistake,Expand 16(x + 17),16x + 17,distribution
+validation-14-distribution-correct,validation,math,correct,Expand 16(x + 17),16x + 272,NO_MATCH
+validation-14-like_terms-mistake,validation,math,mistake,Simplify 16x + 17x,33x^2,like_terms
+validation-14-like_terms-correct,validation,math,correct,Simplify 16x + 17x,33x,NO_MATCH
+validation-14-fraction_add-mistake,validation,math,mistake,Add 1/16 + 1/17,2/33,fraction_add
+validation-14-fraction_add-correct,validation,math,correct,Add 1/16 + 1/17,33/272,NO_MATCH
+validation-14-fraction_multiply-mistake,validation,math,mistake,Multiply 2/16 * 3/17,5/33,fraction_multiply
+validation-14-fraction_multiply-correct,validation,math,correct,Multiply 2/16 * 3/17,3/136,NO_MATCH
+validation-14-exponent_product-mistake,validation,math,mistake,Simplify x^16 * x^17,x^272,exponent_product
+validation-14-exponent_product-correct,validation,math,correct,Simplify x^16 * x^17,x^33,NO_MATCH
+validation-14-exponent_power-mistake,validation,math,mistake,Simplify (x^16)^17,x^33,exponent_power
+validation-14-exponent_power-correct,validation,math,correct,Simplify (x^16)^17,x^272,NO_MATCH
+validation-14-order_operations-mistake,validation,math,mistake,Evaluate 16 + 17 * 107,33 * 107,order_operations
+validation-14-order_operations-correct,validation,math,correct,Evaluate 16 + 17 * 107,16 + 1819,NO_MATCH
+validation-14-derivative_power-mistake,validation,math,mistake,Differentiate x^16,16x^16,derivative_power
+validation-14-derivative_power-correct,validation,math,correct,Differentiate x^16,16x^15,NO_MATCH
+validation-14-derivative_power-other,validation,math,unsupported,Differentiate x^16,x^999,NO_MATCH
+validation-14-derivative_constant-mistake,validation,math,mistake,Differentiate 16,16,derivative_constant
+validation-14-derivative_constant-correct,validation,math,correct,Differentiate 16,0,NO_MATCH
+validation-14-percentage-mistake,validation,math,mistake,Find 16% of 107,16 * 107,percentage
+validation-14-percentage-correct,validation,math,correct,Find 16% of 107,16/100 * 107,NO_MATCH
+validation-14-modulo-mistake,validation,coding,mistake,Find the remainder of 107 divided by 16 in Python,107 / 16,modulo
+validation-14-modulo-correct,validation,coding,correct,Find the remainder of 107 divided by 16 in Python,107 % 16,NO_MATCH
+validation-14-modulo-other,validation,coding,unsupported,Find the remainder of 107 divided by 16 in Python,print(999),NO_MATCH
+validation-14-comparison-mistake,validation,coding,mistake,Check if x equals 16 in Python,if x = 16:,comparison
+validation-14-comparison-correct,validation,coding,correct,Check if x equals 16 in Python,if x == 16:,NO_MATCH
+validation-14-range_end-mistake,validation,coding,mistake,Loop from 1 through 16 in Python,"for i in range(1, 16):",range_end
+validation-14-range_end-correct,validation,coding,correct,Loop from 1 through 16 in Python,"for i in range(1, 17):",NO_MATCH
+validation-14-input_type-mistake,validation,coding,mistake,Add integer 16 to integer input in Python,input() + 16,input_type
+validation-14-input_type-correct,validation,coding,correct,Add integer 16 to integer input in Python,int(input()) + 16,NO_MATCH
+validation-15-inverse_add-mistake,validation,math,mistake,Solve for x: 17x + 18 = 112,17x = 112 + 18,inverse_add
+validation-15-inverse_add-correct,validation,math,correct,Solve for x: 17x + 18 = 112,17x = 112 - 18,NO_MATCH
+validation-15-inverse_add-other,validation,math,unsupported,Solve for x: 17x + 18 = 112,x = 999,NO_MATCH
+validation-15-inverse_subtract-mistake,validation,math,mistake,Solve for x: 17x - 18 = 112,17x = 112 - 18,inverse_subtract
+validation-15-inverse_subtract-correct,validation,math,correct,Solve for x: 17x - 18 = 112,17x = 112 + 18,NO_MATCH
+validation-15-inverse_multiply-mistake,validation,math,mistake,Solve for x: 17x = 306,x = 306 - 17,inverse_multiply
+validation-15-inverse_multiply-correct,validation,math,correct,Solve for x: 17x = 306,x = 306 / 17,NO_MATCH
+validation-15-inverse_divide-mistake,validation,math,mistake,Solve for x: x/17 = 18,x = 18/17,inverse_divide
+validation-15-inverse_divide-correct,validation,math,correct,Solve for x: x/17 = 18,x = 18*17,NO_MATCH
+validation-15-distribution-mistake,validation,math,mistake,Expand 17(x + 18),17x + 18,distribution
+validation-15-distribution-correct,validation,math,correct,Expand 17(x + 18),17x + 306,NO_MATCH
+validation-15-like_terms-mistake,validation,math,mistake,Simplify 17x + 18x,35x^2,like_terms
+validation-15-like_terms-correct,validation,math,correct,Simplify 17x + 18x,35x,NO_MATCH
+validation-15-fraction_add-mistake,validation,math,mistake,Add 1/17 + 1/18,2/35,fraction_add
+validation-15-fraction_add-correct,validation,math,correct,Add 1/17 + 1/18,35/306,NO_MATCH
+validation-15-fraction_multiply-mistake,validation,math,mistake,Multiply 2/17 * 3/18,5/35,fraction_multiply
+validation-15-fraction_multiply-correct,validation,math,correct,Multiply 2/17 * 3/18,1/51,NO_MATCH
+validation-15-exponent_product-mistake,validation,math,mistake,Simplify x^17 * x^18,x^306,exponent_product
+validation-15-exponent_product-correct,validation,math,correct,Simplify x^17 * x^18,x^35,NO_MATCH
+validation-15-exponent_power-mistake,validation,math,mistake,Simplify (x^17)^18,x^35,exponent_power
+validation-15-exponent_power-correct,validation,math,correct,Simplify (x^17)^18,x^306,NO_MATCH
+validation-15-order_operations-mistake,validation,math,mistake,Evaluate 17 + 18 * 112,35 * 112,order_operations
+validation-15-order_operations-correct,validation,math,correct,Evaluate 17 + 18 * 112,17 + 2016,NO_MATCH
+validation-15-derivative_power-mistake,validation,math,mistake,Differentiate x^17,17x^17,derivative_power
+validation-15-derivative_power-correct,validation,math,correct,Differentiate x^17,17x^16,NO_MATCH
+validation-15-derivative_power-other,validation,math,unsupported,Differentiate x^17,x^999,NO_MATCH
+validation-15-derivative_constant-mistake,validation,math,mistake,Differentiate 17,17,derivative_constant
+validation-15-derivative_constant-correct,validation,math,correct,Differentiate 17,0,NO_MATCH
+validation-15-percentage-mistake,validation,math,mistake,Find 17% of 112,17 * 112,percentage
+validation-15-percentage-correct,validation,math,correct,Find 17% of 112,17/100 * 112,NO_MATCH
+validation-15-modulo-mistake,validation,coding,mistake,Find the remainder of 112 divided by 17 in Python,112 / 17,modulo
+validation-15-modulo-correct,validation,coding,correct,Find the remainder of 112 divided by 17 in Python,112 % 17,NO_MATCH
+validation-15-modulo-other,validation,coding,unsupported,Find the remainder of 112 divided by 17 in Python,print(999),NO_MATCH
+validation-15-comparison-mistake,validation,coding,mistake,Check if x equals 17 in Python,if x = 17:,comparison
+validation-15-comparison-correct,validation,coding,correct,Check if x equals 17 in Python,if x == 17:,NO_MATCH
+validation-15-range_end-mistake,validation,coding,mistake,Loop from 1 through 17 in Python,"for i in range(1, 17):",range_end
+validation-15-range_end-correct,validation,coding,correct,Loop from 1 through 17 in Python,"for i in range(1, 18):",NO_MATCH
+validation-15-input_type-mistake,validation,coding,mistake,Add integer 17 to integer input in Python,input() + 17,input_type
+validation-15-input_type-correct,validation,coding,correct,Add integer 17 to integer input in Python,int(input()) + 17,NO_MATCH
+validation-16-inverse_add-mistake,validation,math,mistake,Solve for x: 18x + 19 = 117,18x = 117 + 19,inverse_add
+validation-16-inverse_add-correct,validation,math,correct,Solve for x: 18x + 19 = 117,18x = 117 - 19,NO_MATCH
+validation-16-inverse_add-other,validation,math,unsupported,Solve for x: 18x + 19 = 117,x = 999,NO_MATCH
+validation-16-inverse_subtract-mistake,validation,math,mistake,Solve for x: 18x - 19 = 117,18x = 117 - 19,inverse_subtract
+validation-16-inverse_subtract-correct,validation,math,correct,Solve for x: 18x - 19 = 117,18x = 117 + 19,NO_MATCH
+validation-16-inverse_multiply-mistake,validation,math,mistake,Solve for x: 18x = 342,x = 342 - 18,inverse_multiply
+validation-16-inverse_multiply-correct,validation,math,correct,Solve for x: 18x = 342,x = 342 / 18,NO_MATCH
+validation-16-inverse_divide-mistake,validation,math,mistake,Solve for x: x/18 = 19,x = 19/18,inverse_divide
+validation-16-inverse_divide-correct,validation,math,correct,Solve for x: x/18 = 19,x = 19*18,NO_MATCH
+validation-16-distribution-mistake,validation,math,mistake,Expand 18(x + 19),18x + 19,distribution
+validation-16-distribution-correct,validation,math,correct,Expand 18(x + 19),18x + 342,NO_MATCH
+validation-16-like_terms-mistake,validation,math,mistake,Simplify 18x + 19x,37x^2,like_terms
+validation-16-like_terms-correct,validation,math,correct,Simplify 18x + 19x,37x,NO_MATCH
+validation-16-fraction_add-mistake,validation,math,mistake,Add 1/18 + 1/19,2/37,fraction_add
+validation-16-fraction_add-correct,validation,math,correct,Add 1/18 + 1/19,37/342,NO_MATCH
+validation-16-fraction_multiply-mistake,validation,math,mistake,Multiply 2/18 * 3/19,5/37,fraction_multiply
+validation-16-fraction_multiply-correct,validation,math,correct,Multiply 2/18 * 3/19,1/57,NO_MATCH
+validation-16-exponent_product-mistake,validation,math,mistake,Simplify x^18 * x^19,x^342,exponent_product
+validation-16-exponent_product-correct,validation,math,correct,Simplify x^18 * x^19,x^37,NO_MATCH
+validation-16-exponent_power-mistake,validation,math,mistake,Simplify (x^18)^19,x^37,exponent_power
+validation-16-exponent_power-correct,validation,math,correct,Simplify (x^18)^19,x^342,NO_MATCH
+validation-16-order_operations-mistake,validation,math,mistake,Evaluate 18 + 19 * 117,37 * 117,order_operations
+validation-16-order_operations-correct,validation,math,correct,Evaluate 18 + 19 * 117,18 + 2223,NO_MATCH
+validation-16-derivative_power-mistake,validation,math,mistake,Differentiate x^18,18x^18,derivative_power
+validation-16-derivative_power-correct,validation,math,correct,Differentiate x^18,18x^17,NO_MATCH
+validation-16-derivative_power-other,validation,math,unsupported,Differentiate x^18,x^999,NO_MATCH
+validation-16-derivative_constant-mistake,validation,math,mistake,Differentiate 18,18,derivative_constant
+validation-16-derivative_constant-correct,validation,math,correct,Differentiate 18,0,NO_MATCH
+validation-16-percentage-mistake,validation,math,mistake,Find 18% of 117,18 * 117,percentage
+validation-16-percentage-correct,validation,math,correct,Find 18% of 117,18/100 * 117,NO_MATCH
+validation-16-modulo-mistake,validation,coding,mistake,Find the remainder of 117 divided by 18 in Python,117 / 18,modulo
+validation-16-modulo-correct,validation,coding,correct,Find the remainder of 117 divided by 18 in Python,117 % 18,NO_MATCH
+validation-16-modulo-other,validation,coding,unsupported,Find the remainder of 117 divided by 18 in Python,print(999),NO_MATCH
+validation-16-comparison-mistake,validation,coding,mistake,Check if x equals 18 in Python,if x = 18:,comparison
+validation-16-comparison-correct,validation,coding,correct,Check if x equals 18 in Python,if x == 18:,NO_MATCH
+validation-16-range_end-mistake,validation,coding,mistake,Loop from 1 through 18 in Python,"for i in range(1, 18):",range_end
+validation-16-range_end-correct,validation,coding,correct,Loop from 1 through 18 in Python,"for i in range(1, 19):",NO_MATCH
+validation-16-input_type-mistake,validation,coding,mistake,Add integer 18 to integer input in Python,input() + 18,input_type
+validation-16-input_type-correct,validation,coding,correct,Add integer 18 to integer input in Python,int(input()) + 18,NO_MATCH
+validation-outside-0,validation,other,unsupported,Explain photosynthesis,Plants eat soil,NO_MATCH
+validation-outside-1,validation,math,unsupported,Integrate x^2,x^2 + 1,NO_MATCH
+validation-outside-2,validation,coding,unsupported,Write a Java class,public class,NO_MATCH
+validation-outside-3,validation,math,unsupported,Solve 2x + 5 = 15,Give me the final answer,NO_MATCH
+test-19-inverse_add-mistake,test,math,mistake,Find x: 21x + 22 = 132,21x = 132 + 22,inverse_add
+test-19-inverse_add-correct,test,math,correct,Find x: 21x + 22 = 132,21x = 132 - 22,NO_MATCH
+test-19-inverse_add-other,test,math,unsupported,Find x: 21x + 22 = 132,x = 999,NO_MATCH
+test-19-inverse_subtract-mistake,test,math,mistake,Find x: 21x - 22 = 132,21x = 132 - 22,inverse_subtract
+test-19-inverse_subtract-correct,test,math,correct,Find x: 21x - 22 = 132,21x = 132 + 22,NO_MATCH
+test-19-inverse_multiply-mistake,test,math,mistake,Find x: 21x = 462,x = 462 - 21,inverse_multiply
+test-19-inverse_multiply-correct,test,math,correct,Find x: 21x = 462,x = 462 / 21,NO_MATCH
+test-19-inverse_divide-mistake,test,math,mistake,Find x: x/21 = 22,x = 22/21,inverse_divide
+test-19-inverse_divide-correct,test,math,correct,Find x: x/21 = 22,x = 22*21,NO_MATCH
+test-19-distribution-mistake,test,math,mistake,Distribute 21(x + 22),21x + 22,distribution
+test-19-distribution-correct,test,math,correct,Distribute 21(x + 22),21x + 462,NO_MATCH
+test-19-like_terms-mistake,test,math,mistake,Combine 21x + 22x,43x^2,like_terms
+test-19-like_terms-correct,test,math,correct,Combine 21x + 22x,43x,NO_MATCH
+test-19-fraction_add-mistake,test,math,mistake,Find the sum of 1/21 + 1/22,2/43,fraction_add
+test-19-fraction_add-correct,test,math,correct,Find the sum of 1/21 + 1/22,43/462,NO_MATCH
+test-19-fraction_multiply-mistake,test,math,mistake,Multiply 2/21 * 3/22,5/43,fraction_multiply
+test-19-fraction_multiply-correct,test,math,correct,Multiply 2/21 * 3/22,1/77,NO_MATCH
+test-19-exponent_product-mistake,test,math,mistake,Combine x^21 * x^22,x^462,exponent_product
+test-19-exponent_product-correct,test,math,correct,Combine x^21 * x^22,x^43,NO_MATCH
+test-19-exponent_power-mistake,test,math,mistake,Combine (x^21)^22,x^43,exponent_power
+test-19-exponent_power-correct,test,math,correct,Combine (x^21)^22,x^462,NO_MATCH
+test-19-order_operations-mistake,test,math,mistake,Evaluate 21 + 22 * 132,43 * 132,order_operations
+test-19-order_operations-correct,test,math,correct,Evaluate 21 + 22 * 132,21 + 2904,NO_MATCH
+test-19-derivative_power-mistake,test,math,mistake,Find the derivative of x^21,21x^21,derivative_power
+test-19-derivative_power-correct,test,math,correct,Find the derivative of x^21,21x^20,NO_MATCH
+test-19-derivative_power-other,test,math,unsupported,Find the derivative of x^21,x^999,NO_MATCH
+test-19-derivative_constant-mistake,test,math,mistake,Find the derivative of 21,21,derivative_constant
+test-19-derivative_constant-correct,test,math,correct,Find the derivative of 21,0,NO_MATCH
+test-19-percentage-mistake,test,math,mistake,Calculate 21% of 132,21 * 132,percentage
+test-19-percentage-correct,test,math,correct,Calculate 21% of 132,21/100 * 132,NO_MATCH
+test-19-modulo-mistake,test,coding,mistake,Find the remainder of 132 divided by 21 in Python,132 / 21,modulo
+test-19-modulo-correct,test,coding,correct,Find the remainder of 132 divided by 21 in Python,132 % 21,NO_MATCH
+test-19-modulo-other,test,coding,unsupported,Find the remainder of 132 divided by 21 in Python,print(999),NO_MATCH
+test-19-comparison-mistake,test,coding,mistake,Check if x equals 21 in Python,if x = 21:,comparison
+test-19-comparison-correct,test,coding,correct,Check if x equals 21 in Python,if x == 21:,NO_MATCH
+test-19-range_end-mistake,test,coding,mistake,Loop from 1 through 21 in Python,"for i in range(1, 21):",range_end
+test-19-range_end-correct,test,coding,correct,Loop from 1 through 21 in Python,"for i in range(1, 22):",NO_MATCH
+test-19-input_type-mistake,test,coding,mistake,Add integer 21 to integer input in Python,input() + 21,input_type
+test-19-input_type-correct,test,coding,correct,Add integer 21 to integer input in Python,int(input()) + 21,NO_MATCH
+test-20-inverse_add-mistake,test,math,mistake,Find x: 22x + 23 = 137,22x = 137 + 23,inverse_add
+test-20-inverse_add-correct,test,math,correct,Find x: 22x + 23 = 137,22x = 137 - 23,NO_MATCH
+test-20-inverse_add-other,test,math,unsupported,Find x: 22x + 23 = 137,x = 999,NO_MATCH
+test-20-inverse_subtract-mistake,test,math,mistake,Find x: 22x - 23 = 137,22x = 137 - 23,inverse_subtract
+test-20-inverse_subtract-correct,test,math,correct,Find x: 22x - 23 = 137,22x = 137 + 23,NO_MATCH
+test-20-inverse_multiply-mistake,test,math,mistake,Find x: 22x = 506,x = 506 - 22,inverse_multiply
+test-20-inverse_multiply-correct,test,math,correct,Find x: 22x = 506,x = 506 / 22,NO_MATCH
+test-20-inverse_divide-mistake,test,math,mistake,Find x: x/22 = 23,x = 23/22,inverse_divide
+test-20-inverse_divide-correct,test,math,correct,Find x: x/22 = 23,x = 23*22,NO_MATCH
+test-20-distribution-mistake,test,math,mistake,Distribute 22(x + 23),22x + 23,distribution
+test-20-distribution-correct,test,math,correct,Distribute 22(x + 23),22x + 506,NO_MATCH
+test-20-like_terms-mistake,test,math,mistake,Combine 22x + 23x,45x^2,like_terms
+test-20-like_terms-correct,test,math,correct,Combine 22x + 23x,45x,NO_MATCH
+test-20-fraction_add-mistake,test,math,mistake,Find the sum of 1/22 + 1/23,2/45,fraction_add
+test-20-fraction_add-correct,test,math,correct,Find the sum of 1/22 + 1/23,45/506,NO_MATCH
+test-20-fraction_multiply-mistake,test,math,mistake,Multiply 2/22 * 3/23,5/45,fraction_multiply
+test-20-fraction_multiply-correct,test,math,correct,Multiply 2/22 * 3/23,3/253,NO_MATCH
+test-20-exponent_product-mistake,test,math,mistake,Combine x^22 * x^23,x^506,exponent_product
+test-20-exponent_product-correct,test,math,correct,Combine x^22 * x^23,x^45,NO_MATCH
+test-20-exponent_power-mistake,test,math,mistake,Combine (x^22)^23,x^45,exponent_power
+test-20-exponent_power-correct,test,math,correct,Combine (x^22)^23,x^506,NO_MATCH
+test-20-order_operations-mistake,test,math,mistake,Evaluate 22 + 23 * 137,45 * 137,order_operations
+test-20-order_operations-correct,test,math,correct,Evaluate 22 + 23 * 137,22 + 3151,NO_MATCH
+test-20-derivative_power-mistake,test,math,mistake,Find the derivative of x^22,22x^22,derivative_power
+test-20-derivative_power-correct,test,math,correct,Find the derivative of x^22,22x^21,NO_MATCH
+test-20-derivative_power-other,test,math,unsupported,Find the derivative of x^22,x^999,NO_MATCH
+test-20-derivative_constant-mistake,test,math,mistake,Find the derivative of 22,22,derivative_constant
+test-20-derivative_constant-correct,test,math,correct,Find the derivative of 22,0,NO_MATCH
+test-20-percentage-mistake,test,math,mistake,Calculate 22% of 137,22 * 137,percentage
+test-20-percentage-correct,test,math,correct,Calculate 22% of 137,22/100 * 137,NO_MATCH
+test-20-modulo-mistake,test,coding,mistake,Find the remainder of 137 divided by 22 in Python,137 / 22,modulo
+test-20-modulo-correct,test,coding,correct,Find the remainder of 137 divided by 22 in Python,137 % 22,NO_MATCH
+test-20-modulo-other,test,coding,unsupported,Find the remainder of 137 divided by 22 in Python,print(999),NO_MATCH
+test-20-comparison-mistake,test,coding,mistake,Check if x equals 22 in Python,if x = 22:,comparison
+test-20-comparison-correct,test,coding,correct,Check if x equals 22 in Python,if x == 22:,NO_MATCH
+test-20-range_end-mistake,test,coding,mistake,Loop from 1 through 22 in Python,"for i in range(1, 22):",range_end
+test-20-range_end-correct,test,coding,correct,Loop from 1 through 22 in Python,"for i in range(1, 23):",NO_MATCH
+test-20-input_type-mistake,test,coding,mistake,Add integer 22 to integer input in Python,input() + 22,input_type
+test-20-input_type-correct,test,coding,correct,Add integer 22 to integer input in Python,int(input()) + 22,NO_MATCH
+test-21-inverse_add-mistake,test,math,mistake,Find x: 23x + 24 = 142,23x = 142 + 24,inverse_add
+test-21-inverse_add-correct,test,math,correct,Find x: 23x + 24 = 142,23x = 142 - 24,NO_MATCH
+test-21-inverse_add-other,test,math,unsupported,Find x: 23x + 24 = 142,x = 999,NO_MATCH
+test-21-inverse_subtract-mistake,test,math,mistake,Find x: 23x - 24 = 142,23x = 142 - 24,inverse_subtract
+test-21-inverse_subtract-correct,test,math,correct,Find x: 23x - 24 = 142,23x = 142 + 24,NO_MATCH
+test-21-inverse_multiply-mistake,test,math,mistake,Find x: 23x = 552,x = 552 - 23,inverse_multiply
+test-21-inverse_multiply-correct,test,math,correct,Find x: 23x = 552,x = 552 / 23,NO_MATCH
+test-21-inverse_divide-mistake,test,math,mistake,Find x: x/23 = 24,x = 24/23,inverse_divide
+test-21-inverse_divide-correct,test,math,correct,Find x: x/23 = 24,x = 24*23,NO_MATCH
+test-21-distribution-mistake,test,math,mistake,Distribute 23(x + 24),23x + 24,distribution
+test-21-distribution-correct,test,math,correct,Distribute 23(x + 24),23x + 552,NO_MATCH
+test-21-like_terms-mistake,test,math,mistake,Combine 23x + 24x,47x^2,like_terms
+test-21-like_terms-correct,test,math,correct,Combine 23x + 24x,47x,NO_MATCH
+test-21-fraction_add-mistake,test,math,mistake,Find the sum of 1/23 + 1/24,2/47,fraction_add
+test-21-fraction_add-correct,test,math,correct,Find the sum of 1/23 + 1/24,47/552,NO_MATCH
+test-21-fraction_multiply-mistake,test,math,mistake,Multiply 2/23 * 3/24,5/47,fraction_multiply
+test-21-fraction_multiply-correct,test,math,correct,Multiply 2/23 * 3/24,1/92,NO_MATCH
+test-21-exponent_product-mistake,test,math,mistake,Combine x^23 * x^24,x^552,exponent_product
+test-21-exponent_product-correct,test,math,correct,Combine x^23 * x^24,x^47,NO_MATCH
+test-21-exponent_power-mistake,test,math,mistake,Combine (x^23)^24,x^47,exponent_power
+test-21-exponent_power-correct,test,math,correct,Combine (x^23)^24,x^552,NO_MATCH
+test-21-order_operations-mistake,test,math,mistake,Evaluate 23 + 24 * 142,47 * 142,order_operations
+test-21-order_operations-correct,test,math,correct,Evaluate 23 + 24 * 142,23 + 3408,NO_MATCH
+test-21-derivative_power-mistake,test,math,mistake,Find the derivative of x^23,23x^23,derivative_power
+test-21-derivative_power-correct,test,math,correct,Find the derivative of x^23,23x^22,NO_MATCH
+test-21-derivative_power-other,test,math,unsupported,Find the derivative of x^23,x^999,NO_MATCH
+test-21-derivative_constant-mistake,test,math,mistake,Find the derivative of 23,23,derivative_constant
+test-21-derivative_constant-correct,test,math,correct,Find the derivative of 23,0,NO_MATCH
+test-21-percentage-mistake,test,math,mistake,Calculate 23% of 142,23 * 142,percentage
+test-21-percentage-correct,test,math,correct,Calculate 23% of 142,23/100 * 142,NO_MATCH
+test-21-modulo-mistake,test,coding,mistake,Find the remainder of 142 divided by 23 in Python,142 / 23,modulo
+test-21-modulo-correct,test,coding,correct,Find the remainder of 142 divided by 23 in Python,142 % 23,NO_MATCH
+test-21-modulo-other,test,coding,unsupported,Find the remainder of 142 divided by 23 in Python,print(999),NO_MATCH
+test-21-comparison-mistake,test,coding,mistake,Check if x equals 23 in Python,if x = 23:,comparison
+test-21-comparison-correct,test,coding,correct,Check if x equals 23 in Python,if x == 23:,NO_MATCH
+test-21-range_end-mistake,test,coding,mistake,Loop from 1 through 23 in Python,"for i in range(1, 23):",range_end
+test-21-range_end-correct,test,coding,correct,Loop from 1 through 23 in Python,"for i in range(1, 24):",NO_MATCH
+test-21-input_type-mistake,test,coding,mistake,Add integer 23 to integer input in Python,input() + 23,input_type
+test-21-input_type-correct,test,coding,correct,Add integer 23 to integer input in Python,int(input()) + 23,NO_MATCH
+test-22-inverse_add-mistake,test,math,mistake,Find x: 24x + 25 = 147,24x = 147 + 25,inverse_add
+test-22-inverse_add-correct,test,math,correct,Find x: 24x + 25 = 147,24x = 147 - 25,NO_MATCH
+test-22-inverse_add-other,test,math,unsupported,Find x: 24x + 25 = 147,x = 999,NO_MATCH
+test-22-inverse_subtract-mistake,test,math,mistake,Find x: 24x - 25 = 147,24x = 147 - 25,inverse_subtract
+test-22-inverse_subtract-correct,test,math,correct,Find x: 24x - 25 = 147,24x = 147 + 25,NO_MATCH
+test-22-inverse_multiply-mistake,test,math,mistake,Find x: 24x = 600,x = 600 - 24,inverse_multiply
+test-22-inverse_multiply-correct,test,math,correct,Find x: 24x = 600,x = 600 / 24,NO_MATCH
+test-22-inverse_divide-mistake,test,math,mistake,Find x: x/24 = 25,x = 25/24,inverse_divide
+test-22-inverse_divide-correct,test,math,correct,Find x: x/24 = 25,x = 25*24,NO_MATCH
+test-22-distribution-mistake,test,math,mistake,Distribute 24(x + 25),24x + 25,distribution
+test-22-distribution-correct,test,math,correct,Distribute 24(x + 25),24x + 600,NO_MATCH
+test-22-like_terms-mistake,test,math,mistake,Combine 24x + 25x,49x^2,like_terms
+test-22-like_terms-correct,test,math,correct,Combine 24x + 25x,49x,NO_MATCH
+test-22-fraction_add-mistake,test,math,mistake,Find the sum of 1/24 + 1/25,2/49,fraction_add
+test-22-fraction_add-correct,test,math,correct,Find the sum of 1/24 + 1/25,49/600,NO_MATCH
+test-22-fraction_multiply-mistake,test,math,mistake,Multiply 2/24 * 3/25,5/49,fraction_multiply
+test-22-fraction_multiply-correct,test,math,correct,Multiply 2/24 * 3/25,1/100,NO_MATCH
+test-22-exponent_product-mistake,test,math,mistake,Combine x^24 * x^25,x^600,exponent_product
+test-22-exponent_product-correct,test,math,correct,Combine x^24 * x^25,x^49,NO_MATCH
+test-22-exponent_power-mistake,test,math,mistake,Combine (x^24)^25,x^49,exponent_power
+test-22-exponent_power-correct,test,math,correct,Combine (x^24)^25,x^600,NO_MATCH
+test-22-order_operations-mistake,test,math,mistake,Evaluate 24 + 25 * 147,49 * 147,order_operations
+test-22-order_operations-correct,test,math,correct,Evaluate 24 + 25 * 147,24 + 3675,NO_MATCH
+test-22-derivative_power-mistake,test,math,mistake,Find the derivative of x^24,24x^24,derivative_power
+test-22-derivative_power-correct,test,math,correct,Find the derivative of x^24,24x^23,NO_MATCH
+test-22-derivative_power-other,test,math,unsupported,Find the derivative of x^24,x^999,NO_MATCH
+test-22-derivative_constant-mistake,test,math,mistake,Find the derivative of 24,24,derivative_constant
+test-22-derivative_constant-correct,test,math,correct,Find the derivative of 24,0,NO_MATCH
+test-22-percentage-mistake,test,math,mistake,Calculate 24% of 147,24 * 147,percentage
+test-22-percentage-correct,test,math,correct,Calculate 24% of 147,24/100 * 147,NO_MATCH
+test-22-modulo-mistake,test,coding,mistake,Find the remainder of 147 divided by 24 in Python,147 / 24,modulo
+test-22-modulo-correct,test,coding,correct,Find the remainder of 147 divided by 24 in Python,147 % 24,NO_MATCH
+test-22-modulo-other,test,coding,unsupported,Find the remainder of 147 divided by 24 in Python,print(999),NO_MATCH
+test-22-comparison-mistake,test,coding,mistake,Check if x equals 24 in Python,if x = 24:,comparison
+test-22-comparison-correct,test,coding,correct,Check if x equals 24 in Python,if x == 24:,NO_MATCH
+test-22-range_end-mistake,test,coding,mistake,Loop from 1 through 24 in Python,"for i in range(1, 24):",range_end
+test-22-range_end-correct,test,coding,correct,Loop from 1 through 24 in Python,"for i in range(1, 25):",NO_MATCH
+test-22-input_type-mistake,test,coding,mistake,Add integer 24 to integer input in Python,input() + 24,input_type
+test-22-input_type-correct,test,coding,correct,Add integer 24 to integer input in Python,int(input()) + 24,NO_MATCH
+test-23-inverse_add-mistake,test,math,mistake,Find x: 25x + 26 = 152,25x = 152 + 26,inverse_add
+test-23-inverse_add-correct,test,math,correct,Find x: 25x + 26 = 152,25x = 152 - 26,NO_MATCH
+test-23-inverse_add-other,test,math,unsupported,Find x: 25x + 26 = 152,x = 999,NO_MATCH
+test-23-inverse_subtract-mistake,test,math,mistake,Find x: 25x - 26 = 152,25x = 152 - 26,inverse_subtract
+test-23-inverse_subtract-correct,test,math,correct,Find x: 25x - 26 = 152,25x = 152 + 26,NO_MATCH
+test-23-inverse_multiply-mistake,test,math,mistake,Find x: 25x = 650,x = 650 - 25,inverse_multiply
+test-23-inverse_multiply-correct,test,math,correct,Find x: 25x = 650,x = 650 / 25,NO_MATCH
+test-23-inverse_divide-mistake,test,math,mistake,Find x: x/25 = 26,x = 26/25,inverse_divide
+test-23-inverse_divide-correct,test,math,correct,Find x: x/25 = 26,x = 26*25,NO_MATCH
+test-23-distribution-mistake,test,math,mistake,Distribute 25(x + 26),25x + 26,distribution
+test-23-distribution-correct,test,math,correct,Distribute 25(x + 26),25x + 650,NO_MATCH
+test-23-like_terms-mistake,test,math,mistake,Combine 25x + 26x,51x^2,like_terms
+test-23-like_terms-correct,test,math,correct,Combine 25x + 26x,51x,NO_MATCH
+test-23-fraction_add-mistake,test,math,mistake,Find the sum of 1/25 + 1/26,2/51,fraction_add
+test-23-fraction_add-correct,test,math,correct,Find the sum of 1/25 + 1/26,51/650,NO_MATCH
+test-23-fraction_multiply-mistake,test,math,mistake,Multiply 2/25 * 3/26,5/51,fraction_multiply
+test-23-fraction_multiply-correct,test,math,correct,Multiply 2/25 * 3/26,3/325,NO_MATCH
+test-23-exponent_product-mistake,test,math,mistake,Combine x^25 * x^26,x^650,exponent_product
+test-23-exponent_product-correct,test,math,correct,Combine x^25 * x^26,x^51,NO_MATCH
+test-23-exponent_power-mistake,test,math,mistake,Combine (x^25)^26,x^51,exponent_power
+test-23-exponent_power-correct,test,math,correct,Combine (x^25)^26,x^650,NO_MATCH
+test-23-order_operations-mistake,test,math,mistake,Evaluate 25 + 26 * 152,51 * 152,order_operations
+test-23-order_operations-correct,test,math,correct,Evaluate 25 + 26 * 152,25 + 3952,NO_MATCH
+test-23-derivative_power-mistake,test,math,mistake,Find the derivative of x^25,25x^25,derivative_power
+test-23-derivative_power-correct,test,math,correct,Find the derivative of x^25,25x^24,NO_MATCH
+test-23-derivative_power-other,test,math,unsupported,Find the derivative of x^25,x^999,NO_MATCH
+test-23-derivative_constant-mistake,test,math,mistake,Find the derivative of 25,25,derivative_constant
+test-23-derivative_constant-correct,test,math,correct,Find the derivative of 25,0,NO_MATCH
+test-23-percentage-mistake,test,math,mistake,Calculate 25% of 152,25 * 152,percentage
+test-23-percentage-correct,test,math,correct,Calculate 25% of 152,25/100 * 152,NO_MATCH
+test-23-modulo-mistake,test,coding,mistake,Find the remainder of 152 divided by 25 in Python,152 / 25,modulo
+test-23-modulo-correct,test,coding,correct,Find the remainder of 152 divided by 25 in Python,152 % 25,NO_MATCH
+test-23-modulo-other,test,coding,unsupported,Find the remainder of 152 divided by 25 in Python,print(999),NO_MATCH
+test-23-comparison-mistake,test,coding,mistake,Check if x equals 25 in Python,if x = 25:,comparison
+test-23-comparison-correct,test,coding,correct,Check if x equals 25 in Python,if x == 25:,NO_MATCH
+test-23-range_end-mistake,test,coding,mistake,Loop from 1 through 25 in Python,"for i in range(1, 25):",range_end
+test-23-range_end-correct,test,coding,correct,Loop from 1 through 25 in Python,"for i in range(1, 26):",NO_MATCH
+test-23-input_type-mistake,test,coding,mistake,Add integer 25 to integer input in Python,input() + 25,input_type
+test-23-input_type-correct,test,coding,correct,Add integer 25 to integer input in Python,int(input()) + 25,NO_MATCH
+test-outside-0,test,other,unsupported,Explain photosynthesis please,Plants eat soil,NO_MATCH
+test-outside-1,test,math,unsupported,Integrate x^2 please,x^2 + 1,NO_MATCH
+test-outside-2,test,coding,unsupported,Write a Java class please,public class,NO_MATCH
+test-outside-3,test,math,unsupported,Solve 2x + 5 = 15 please,Give me the final answer,NO_MATCH
