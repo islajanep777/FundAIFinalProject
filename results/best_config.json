@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "ngram_max": 2,
+    "problem_weight": 0.5,
+    "threshold": 0.85
+  },
+  "hybrid": {
+    "ngram_max": 1,
+    "problem_weight": 0.5,
+    "threshold": 0.85
+  }
+}
