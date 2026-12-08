@@ -9,7 +9,7 @@ FUNDAI final project | Hybrid NLP retrieval and rule-based expert system
 
 ## Live demonstration
 
-**Gradio Live Demo:** https://8adb474940b3b477da.gradio.live/
+**Gradio Live Demo:** https://728abc7ad83ef60df5.gradio.live/
 
 Open the link, enter a supported mathematics or Python programming problem, provide your attempted step, select a hint level, and click **Get my hint**. The public demo is temporary and may become unavailable when the Colab runtime disconnects or the sharing session ends. If the link expires, open `Master_Notebook.ipynb` in Google Colab and run all cells to generate a new link. Use sample problems only; do not enter personal information.
 
